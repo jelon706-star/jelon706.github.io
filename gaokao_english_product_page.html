@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高考英语单词包｜英语单词产品展示页</title>
+  <style>
+    :root {
+      --bg: #f6fbff;
+      --card: rgba(255,255,255,0.88);
+      --card-strong: #ffffff;
+      --text: #1f2d3d;
+      --muted: #5f6f81;
+      --line: #dbeaf7;
+      --blue: #4f8cff;
+      --blue-deep: #2f6fe6;
+      --blue-light: #eaf3ff;
+      --green: #52c41a;
+      --shadow: 0 12px 35px rgba(79, 140, 255, 0.12);
+      --radius: 20px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #e8f4ff 0, transparent 32%),
+        radial-gradient(circle at top right, #f2f9ff 0, transparent 28%),
+        linear-gradient(180deg, #f8fcff 0%, #f5faff 100%);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 251, 255, 0.72);
+      border-bottom: 1px solid rgba(219, 234, 247, 0.9);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .3px;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), #79b2ff);
+      color: white; box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+    .nav-links {
+      display: flex; gap: 18px; color: var(--muted); font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { color: var(--blue-deep); }
+
+    .hero { padding: 56px 0 34px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: stretch;
+    }
+    .hero-card, .panel {
+      background: var(--card);
+      border: 1px solid rgba(219, 234, 247, 0.95);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 38px; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--blue-light); color: var(--blue-deep);
+      font-size: 13px; font-weight: 700;
+      border: 1px solid #d6e7ff;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12; letter-spacing: -.8px;
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--muted); font-size: 17px;
+      max-width: 700px;
+    }
+    .hero-points {
+      display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px;
+    }
+    .chip {
+      padding: 10px 14px; border-radius: 14px; background: #fff;
+      border: 1px solid var(--line); font-size: 14px; color: #35506b;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 20px; border-radius: 14px;
+      font-weight: 800; transition: .2s ease; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+      color: #fff; box-shadow: 0 12px 24px rgba(47, 111, 230, .22);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: #fff; color: var(--blue-deep); border-color: var(--line);
+    }
+    .micro-note { color: var(--muted); font-size: 13px; }
+
+    .hero-side {
+      display: grid; gap: 18px;
+    }
+    .price-card {
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 100%;
+    }
+    .price-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .price-label { color: var(--muted); font-size: 14px; }
+    .price-value { font-size: 44px; font-weight: 900; line-height: 1; margin-top: 8px; }
+    .price-value span { font-size: 18px; font-weight: 700; color: var(--muted); }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f0fff4; color: #1f7a33; border: 1px solid #cdeecf;
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .price-list {
+      margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 12px;
+    }
+    .price-list li {
+      padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 12px; font-size: 14px;
+    }
+    .section { padding: 26px 0; }
+    .section-title {
+      font-size: 28px; margin: 0 0 10px; letter-spacing: -.3px;
+    }
+    .section-sub {
+      margin: 0 0 22px; color: var(--muted);
+    }
+
+    .grid-3, .grid-4, .grid-2 { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--card-strong); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .icon {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--blue-light); color: var(--blue-deep); font-size: 22px; margin-bottom: 14px;
+    }
+
+    .feature-list, .faq-list, .deliver-list {
+      margin: 0; padding: 0; list-style: none; display: grid; gap: 14px;
+    }
+    .feature-list li, .faq-item, .deliver-list li {
+      padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff;
+    }
+    .feature-list strong, .faq-item strong { display: block; margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+
+    .product-structure {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    .step {
+      border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 18px;
+      min-height: 118px;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), #7eb6ff); color: #fff; font-weight: 800; font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .step h4 { margin: 0 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .pricing-box {
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+      background: linear-gradient(135deg, #f9fcff, #eef6ff);
+      border: 1px solid var(--line); border-radius: 24px; padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .pricing-box h3 { margin: 0 0 8px; font-size: 26px; }
+    .pricing-box p { margin: 0; color: var(--muted); }
+    .pricing-number { font-size: 54px; font-weight: 900; color: var(--blue-deep); line-height: 1; }
+    .pricing-number span { font-size: 18px; color: var(--muted); font-weight: 700; }
+
+    .contact-box {
+      background: linear-gradient(135deg, #ffffff, #f5faff);
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .contact-main {
+      display: grid; grid-template-columns: 1fr .9fr; gap: 22px; align-items: stretch;
+    }
+    .wechat-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+    }
+    .wechat-id {
+      display: inline-block; margin-top: 10px; padding: 10px 14px; border-radius: 14px;
+      background: var(--blue-light); border: 1px dashed #b5d3ff; color: var(--blue-deep); font-weight: 800;
+    }
+    .contact-note {
+      font-size: 14px; color: var(--muted); margin-top: 12px;
+    }
+    .buy-script {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+    }
+    .script-box {
+      margin-top: 12px; padding: 14px 16px; background: #f8fbff; border-radius: 14px; border: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .footer {
+      padding: 34px 0 52px; color: var(--muted); font-size: 14px;
+    }
+    .footer-line {
+      border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .contact-main, .grid-3, .grid-4, .grid-2, .product-structure, .pricing-box {
+        grid-template-columns: 1fr;
+      }
+      .hero-card, .price-card, .contact-box { padding: 24px; }
+      .pricing-box { text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 28px; }
+      h1 { font-size: 34px; }
+      .price-value { font-size: 36px; }
+      .pricing-number { font-size: 42px; }
+      .hero-card, .price-card, .card, .contact-box { border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="brand-badge">词</div>
+        <div>高考英语单词包</div>
+      </div>
+      <div class="nav-links">
+        <a href="#why">为什么选它</a>
+        <a href="#content">产品内容</a>
+        <a href="#price">价格</a>
+        <a href="#buy">购买方式</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-card">
+        <div class="tag">学生清爽风 · PDF电子资料 · 高效提分向</div>
+        <h1>高考英语单词包<br>把“背了就忘”变成“记得住、用得上”</h1>
+        <p class="hero-desc">
+          面向<strong>基础薄弱的艺考生、体育生</strong>设计。不是单纯把单词堆在你脸上，
+          而是把单词放进短文、短语、句子、默写、测验里，做成一套能闭环训练的英语词汇资料。
+        </p>
+        <div class="hero-points">
+          <div class="chip">20词一单元</div>
+          <div class="chip">短文语境记忆</div>
+          <div class="chip">重点短语+句子</div>
+          <div class="chip">默写+测验+答案</div>
+          <div class="chip">适合基础差学生</div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#buy">立即咨询购买</a>
+          <a class="btn btn-ghost" href="#content">先看产品内容</a>
+        </div>
+        <p class="micro-note">一句人话总结：这不是“单词表”，这是给薄弱学生做的“词汇训练包”。</p>
+      </div>
+
+      <div class="hero-side">
+        <div class="panel price-card">
+          <div>
+            <div class="price-top">
+              <div>
+                <div class="price-label">当前售价</div>
+                <div class="price-value">0~10<span> 元</span></div>
+              </div>
+              <div class="status"><span class="status-dot"></span>支持微信/支付宝</div>
+            </div>
+            <ul class="price-list">
+              <li><span>产品形式</span><strong>PDF电子版</strong></li>
+              <li><span>交付方式</span><strong>百度网盘发送</strong></li>
+              <li><span>适合人群</span><strong>艺考生 / 体育生 / 基础薄弱学生</strong></li>
+              <li><span>核心目标</span><strong>解决背单词困难、遗忘快</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2 class="section-title">为什么这类学生更需要这套资料</h2>
+        <p class="section-sub">很多学生不是不努力，而是训练链路断了：只背单词，不进语境；只会认，不会写；今天会，明天忘。</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>不是“不会学”，是方法低效</h3>
+            <p>传统单词书太平，像在沙地上写字。看似背了很多，真正进脑子的很少。</p>
+          </div>
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>基础差更需要被“拆小”</h3>
+            <p>一口吃不成胖子。20词一单元，颗粒度合适，压力更小，执行更稳。</p>
+          </div>
+          <div class="card">
+            <div class="icon">03</div>
+            <h3>闭环训练才能真正留下来</h3>
+            <p>短文输入、句子理解、默写输出、测验巩固，这样单词才不是过眼云烟。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="content">
+      <div class="wrap">
+        <h2 class="section-title">产品具体包含什么</h2>
+        <p class="section-sub">核心内容围绕你这套英语单词包展开，覆盖“认识—理解—使用—检测”的完整训练流程。</p>
+        <div class="product-structure">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>短文语境页</h4>
+            <p>把20个目标词放进短文里学，不再孤零零死记，理解更自然。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>重点短语页</h4>
+            <p>整理高频搭配和常见表达，避免只会单个词、不会整体用法。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>语法提醒页</h4>
+            <p>把学生最容易混淆的地方拎出来，减少“背会了却不会做题”的情况。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h4>重点句子页</h4>
+            <p>从短文里提炼重点句，帮助学生形成句子级理解，而不是碎片记忆。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <h4>单词清单页</h4>
+            <p>按顺序梳理单词、音标、中文，方便复盘、查缺补漏、集中背诵。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <h4>单词默写页</h4>
+            <p>光会认不够，必须会写。默写环节就是把“会看”升级为“会输出”。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">7</div>
+            <h4>单元测验页</h4>
+            <p>用题目做检验，快速看出到底是哪个词没掌握，复习有抓手。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">8</div>
+            <h4>答案页</h4>
+            <p>方便自查和订正，形成完整训练闭环，不让努力白白流失。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="card">
+          <h3>这套资料适合谁</h3>
+          <ul class="feature-list">
+            <li>
+              <strong>英语基础较弱的高三学生</strong>
+              <div class="muted">尤其是看到单词就头大、背几遍还是记不住的学生。</div>
+            </li>
+            <li>
+              <strong>艺考生、体育生</strong>
+              <div class="muted">备考时间碎片化，更需要结构清晰、上手快、训练闭环短的资料。</div>
+            </li>
+            <li>
+              <strong>想快速打基础的学生或家长</strong>
+              <div class="muted">不想折腾太复杂，只想先把词汇盘活、把底盘立住。</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>这套资料解决什么问题</h3>
+          <ul class="feature-list">
+            <li>
+              <strong>问题1：背了又忘</strong>
+              <div class="muted">通过语境+默写+测验，把单词从“看过”变成“留住”。</div>
+            </li>
+            <li>
+              <strong>问题2：只会认，不会用</strong>
+              <div class="muted">有短语、有句子、有语法提醒，帮助学生把词真正嵌进题目里。</div>
+            </li>
+            <li>
+              <strong>问题3：学起来太乱，没方向</strong>
+              <div class="muted">每个单元结构固定，复习节奏稳定，执行门槛更低。</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="price">
+      <div class="wrap">
+        <div class="pricing-box">
+          <div>
+            <h3>价格友好，适合先试后买</h3>
+            <p>
+              单份资料定价区间为 <strong>0～10 元</strong>。适合低成本试用，
+              也适合家长先买一份看看质量，再决定是否继续购买更多内容。
+            </p>
+          </div>
+          <div class="pricing-number">0~10<span> 元</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="card">
+          <h3>交付与支付说明</h3>
+          <ul class="deliver-list">
+            <li><strong>交付形式：</strong><span class="muted">PDF电子版</span></li>
+            <li><strong>发送方式：</strong><span class="muted">百度网盘分享</span></li>
+            <li><strong>支付方式：</strong><span class="muted">微信 / 支付宝皆可</span></li>
+            <li><strong>适用场景：</strong><span class="muted">手机看、平板看、打印使用都可以</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>常见问题</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <strong>资料偏难吗？</strong>
+              <div class="muted">整体更偏向“基础生能跟上”的风格，目标是先把词汇底盘稳住，而不是故意做难。</div>
+            </div>
+            <div class="faq-item">
+              <strong>只有单词表吗？</strong>
+              <div class="muted">不是。它是完整训练包，不只是罗列单词。</div>
+            </div>
+            <div class="faq-item">
+              <strong>适合短时间冲一波吗？</strong>
+              <div class="muted">适合。结构清晰，复习节奏好安排，碎片时间也能推进。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="buy">
+      <div class="wrap contact-box">
+        <h2 class="section-title">购买方式</h2>
+        <p class="section-sub">简单直接，不绕弯。看中就加微信咨询，确认后付款，百度网盘发货。</p>
+        <div class="contact-main">
+          <div class="wechat-card">
+            <h3>微信咨询购买</h3>
+            <p class="muted">把下面微信号替换成你自己的即可上线使用。</p>
+            <div class="wechat-id">微信号：your_wechat_id</div>
+            <div class="contact-note">支持微信 / 支付宝付款，付款后通过百度网盘发送PDF资料。</div>
+          </div>
+          <div class="buy-script">
+            <h3>推荐购买引导文案</h3>
+            <div class="script-box">
+              你好，想购买《高考英语单词包》。我想先了解一下适合哪个基础阶段，以及现在可以购买哪一份资料。
+            </div>
+            <div class="script-box">
+              家长咨询可直接发：孩子英语基础较弱，想先从单词抓起，麻烦发我资料介绍和购买方式。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-line">
+      <div>高考英语单词包 · 英语词汇训练型资料展示页</div>
+      <div>建议上线前替换微信号、价格说明和实际产品截图</div>
+    </div>
+  </footer>
+</body>
+</html>
